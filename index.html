@@ -125,6 +125,23 @@ goals:"<h2>Family Goals</h2><p>Build and track our future goals.</p>"
 
 document.getElementById("content").innerHTML=pages[section];
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+
+const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
+
+const SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+
+  SUPABASE_URL,
+
+  SUPABASE_KEY
+
+);
+
+console.log("Family Vision connected!");
+
+</script>
 </body>
 
 </html>
