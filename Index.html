@@ -1,1 +1,126 @@
 
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Family Vision</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#18352b}
+
+header{background:#164e3b;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+
+header h1{margin:0;font-size:27px}
+
+header p{margin:8px 0 0;color:#d1e9dc}
+
+main{padding:18px;max-width:650px;margin:auto}
+
+h2{font-size:19px}
+
+.card{background:white;padding:18px;border-radius:15px;margin:13px 0;box-shadow:0 3px 12px #0000000c}
+
+.balance{background:#216b4e;color:white}
+
+.balance h2{font-size:28px;margin:8px 0}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+button{border:0;background:#216b4e;color:white;padding:13px;border-radius:10px;font-size:15px;cursor:pointer}
+
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.menu button{background:white;color:#164e3b;border:1px solid #dce9e1}
+
+input{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:9px}
+
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌱 Family Vision</h1>
+
+<p>One Family • One Vision • One Future</p>
+
+</header>
+
+<main>
+
+<div class="card balance">
+
+<p>Family Overview</p>
+
+<h2>Welcome Family!</h2>
+
+<p>Growing Together, Building Tomorrow.</p>
+
+</div>
+
+<h2>Family Management</h2>
+
+<div class="menu">
+
+<button onclick="show('members')">👨‍👩‍👦 Family Members</button>
+
+<button onclick="show('finance')">💰 Income & Expenses</button>
+
+<button onclick="show('tasks')">📋 Tasks & Work</button>
+
+<button onclick="show('meetings')">🤝 Family Meetings</button>
+
+<button onclick="show('records')">📁 Personal Records</button>
+
+<button onclick="show('goals')">🎯 Family Goals</button>
+
+</div>
+
+<div id="content" class="card">
+
+<h2>Our Family Vision</h2>
+
+<p>A place where our family can connect, manage responsibilities, share progress and build a better future together.</p>
+
+</div>
+
+</main>
+
+<footer>Family Vision © 2026</footer>
+
+<script>
+
+function show(section){
+
+const pages={
+
+members:"<h2>Family Members</h2><p>Family member management will be developed here.</p>",
+
+finance:"<h2>Income & Expenses</h2><p>Manage family income, expenses and their sources.</p>",
+
+tasks:"<h2>Tasks & Responsibilities</h2><p>Assign and track family work.</p>",
+
+meetings:"<h2>Family Meetings</h2><p>Connect and plan together from anywhere.</p>",
+
+records:"<h2>Personal Records</h2><p>Private and shared family folders.</p>",
+
+goals:"<h2>Family Goals</h2><p>Build and track our future goals.</p>"
+
+};
+
+document.getElementById("content").innerHTML=pages[section];
