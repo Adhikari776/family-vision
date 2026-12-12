@@ -124,3 +124,6 @@ goals:"<h2>Family Goals</h2><p>Build and track our future goals.</p>"
 };
 
 document.getElementById("content").innerHTML=pages[section];
+</body>
+
+</html>
