@@ -115,7 +115,25 @@ function show(section) {
   } 
   const pages = {
     members: "<h2>Family Members</h2><p>Family member management will be developed here.</p>",
-    finance: "<h2>Income & Expenses</h2><p>Manage family income, expenses and their sources.</p>",
+    finance: `<h2>💰 Income & Expenses</h2>
+  <label>Type</label>
+  <select id="financeType">
+    <option value="income">Income (आम्दानी)</option>
+    <option value="expense">Expense (खर्च)</option>
+  </select>
+
+  <label>Amount (रकम)</label>
+  <input type="number" id="financeAmount" placeholder="Enter amount">
+
+  <label>Source / खर्चको कारण</label>
+  <input type="text" id="financeReason" placeholder="किन आएको वा खर्च भएको?">
+
+  <label>Details</label>
+  <input type="text" id="financeDetails" placeholder="थप विवरण">
+
+  <button onclick="saveFinance()">Save Record</button>
+  <div id="financeList"></div>
+`,
     tasks: "<h2>Tasks & Responsibilities</h2><p>Assign and track family work.</p>",
     meetings: "<h2>Family Meetings</h2><p>Connect and plan together from anywhere.</p>",
     records: "<h2>Personal Records</h2><p>Private and shared family folders.</p>",
