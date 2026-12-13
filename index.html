@@ -105,46 +105,23 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-
+</script>
+  
 function show(section) {
-
   const pages = {
-
     members: "<h2>Family Members</h2><p>Family member management will be developed here.</p>",
-
     finance: "<h2>Income & Expenses</h2><p>Manage family income, expenses and their sources.</p>",
-
     tasks: "<h2>Tasks & Responsibilities</h2><p>Assign and track family work.</p>",
-
     meetings: "<h2>Family Meetings</h2><p>Connect and plan together from anywhere.</p>",
-
     records: "<h2>Personal Records</h2><p>Private and shared family folders.</p>",
-
     goals: "<h2>Family Goals</h2><p>Build and track our future goals.</p>"
-
   };
 
   document.getElementById("content").innerHTML =
-
     pages[section] || "<h2>Page not found</h2>";
-
 }
 
 const SUPABASE_URL = "https://lyrerbghrtbvlsiadtzy.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_VcIuvRAsMgS4NN49SWyBJg_R78IRX-f";
-
-const supabaseClient = window.supabase.createClient(
-
-  SUPABASE_URL,
-
-  SUPABASE_KEY
-
-);
-
-const SUPABASE_URL = "https://lyrerbghrtbvlsiadtzy.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_VcIuvRAsMgS4NN49SWyBJg_R78IRX-f";
 
 const supabaseClient = window.supabase.createClient(
@@ -161,7 +138,6 @@ document.getElementById("content").insertAdjacentHTML(
     <p id="authStatus">Please Login or Create Account</p>
 
     <input id="authEmail" type="email" placeholder="Email address">
-
     <input id="authPassword" type="password" placeholder="Password">
 
     <button onclick="register()">Register</button>
@@ -190,7 +166,9 @@ window.register = async function () {
   });
 
   document.getElementById("authMessage").textContent =
-    error ? error.message : "Account created! Check your email if confirmation is required.";
+    error
+      ? error.message
+      : "Account created! Check your email if confirmation is required.";
 };
 
 // Login
@@ -215,25 +193,24 @@ window.logout = async function () {
     error ? error.message : "Logged out successfully.";
 };
 
-// Show current login status
-async function updateAuthStatus() {
-  const { data } = await supabaseClient.auth.getUser();
-
+// Login status
+function updateAuthStatus(session) {
   document.getElementById("authStatus").textContent =
-    data.user
-      ? "Logged in: " + data.user.email
+    session?.user
+      ? "Logged in: " + session.user.email
       : "Please Login or Create Account";
 }
 
-supabaseClient.auth.onAuthStateChange(() => {
-  updateAuthStatus();
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updateAuthStatus(session);
 });
 
-updateAuthStatus();
+supabaseClient.auth.getSession().then(({ data }) => {
+  updateAuthStatus(data.session);
+});
 
 console.log("Family Vision Authentication Ready!");
 
-console.log("Family Vision connected!");
 
 </script>
 
