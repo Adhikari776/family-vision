@@ -143,6 +143,96 @@ const supabaseClient = window.supabase.createClient(
 
 );
 
+const SUPABASE_URL = "https://lyrerbghrtbvlsiadtzy.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_VcIuvRAsMgS4NN49SWyBJg_R78IRX-f";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// Login and Register panel
+document.getElementById("content").insertAdjacentHTML(
+  "beforebegin",
+  `
+  <div class="card" id="authPanel">
+    <h2>Family Vision Account</h2>
+    <p id="authStatus">Please Login or Create Account</p>
+
+    <input id="authEmail" type="email" placeholder="Email address">
+
+    <input id="authPassword" type="password" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+    <button onclick="logout()">Logout</button>
+
+    <p id="authMessage"></p>
+  </div>
+  `
+);
+
+// Register
+window.register = async function () {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  if (!email || password.length < 6) {
+    document.getElementById("authMessage").textContent =
+      "Enter email and password (at least 6 characters).";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Account created! Check your email if confirmation is required.";
+};
+
+// Login
+window.login = async function () {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Login successful!";
+};
+
+// Logout
+window.logout = async function () {
+  const { error } = await supabaseClient.auth.signOut();
+
+  document.getElementById("authMessage").textContent =
+    error ? error.message : "Logged out successfully.";
+};
+
+// Show current login status
+async function updateAuthStatus() {
+  const { data } = await supabaseClient.auth.getUser();
+
+  document.getElementById("authStatus").textContent =
+    data.user
+      ? "Logged in: " + data.user.email
+      : "Please Login or Create Account";
+}
+
+supabaseClient.auth.onAuthStateChange(() => {
+  updateAuthStatus();
+});
+
+updateAuthStatus();
+
+console.log("Family Vision Authentication Ready!");
+
 console.log("Family Vision connected!");
 
 </script>
