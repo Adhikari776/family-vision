@@ -308,7 +308,7 @@ async function addMember() {
   const role = document.getElementById("memberRole").value.trim();
 
   const phone = document.getElementById("memberPhone").value.trim();
-
+  const email = document.getElementById("memberEmail").value.trim();
   if (!name) {
 
     alert("Please enter member name");
@@ -336,11 +336,9 @@ async function addMember() {
       user_id: user.id,
 
       full_name: name,
-
       role: role,
-
-      phone: phone
-
+       phone: phone,
+      email: email,
     });
 
   if (error) {
