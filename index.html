@@ -210,7 +210,85 @@ supabaseClient.auth.getSession().then(({ data }) => {
 });
 
 console.log("Family Vision Authentication Ready!");
+// Family Members Section
 
+function showMembers() {
+
+  document.getElementById("content").innerHTML = `
+
+    <h2>👨‍👩‍👦 Family Members</h2>
+
+    <input id="memberName" placeholder="Full Name">
+
+    <input id="memberRole" placeholder="Family Role">
+
+    <input id="memberPhone" placeholder="Phone Number">
+
+    <button onclick="addMember()">Add Member</button>
+
+    <div id="memberList"></div>
+
+    <button onclick="show('members')">Refresh</button>
+
+  `;
+
+}
+
+async function addMember() {
+
+  const name = document.getElementById("memberName").value.trim();
+
+  const role = document.getElementById("memberRole").value.trim();
+
+  const phone = document.getElementById("memberPhone").value.trim();
+
+  if (!name) {
+
+    alert("Please enter member name");
+
+    return;
+
+  }
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+
+    alert("Please login first");
+
+    return;
+
+  }
+
+  const { error } = await supabaseClient
+
+    .from("family_members")
+
+    .insert({
+
+      user_id: user.id,
+
+      full_name: name,
+
+      role: role,
+
+      phone: phone
+
+    });
+
+  if (error) {
+
+    alert(error.message);
+
+    return;
+
+  }
+
+  alert("Member added successfully!");
+
+  showMembers();
+
+}
 
 </script>
 
