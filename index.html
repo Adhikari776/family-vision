@@ -108,6 +108,11 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px}
 <script>
   
 function show(section) {
+  if (section === "members") {
+
+    return showMembers();
+
+  } 
   const pages = {
     members: "<h2>Family Members</h2><p>Family member management will be developed here.</p>",
     finance: "<h2>Income & Expenses</h2><p>Manage family income, expenses and their sources.</p>",
