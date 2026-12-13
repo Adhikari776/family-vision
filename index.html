@@ -238,7 +238,20 @@ function showMembers() {
   `;
 
 }
+// Save Income and Expense
+async function saveFinance() {
+  const type = document.getElementById("financeType").value;
+  const amount = Number(document.getElementById("financeAmount").value);
+  const reason = document.getElementById("financeReason").value.trim();
+  const details = document.getElementById("financeDetails").value.trim();
 
+  if (!amount || amount <= 0 || !reason) {
+    alert("Please enter amount and reason");
+    return;
+  }
+
+  alert("Form ready! Database connection will be added next.");
+}
 async function addMember() {
 
   const name = document.getElementById("memberName").value.trim();
