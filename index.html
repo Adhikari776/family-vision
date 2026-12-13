@@ -103,33 +103,37 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px}
 
 <footer>Family Vision © 2026</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 
-function show(section){
+function show(section) {
 
-const pages={
+  const pages = {
 
-members:"<h2>Family Members</h2><p>Family member management will be developed here.</p>",
+    members: "<h2>Family Members</h2><p>Family member management will be developed here.</p>",
 
-finance:"<h2>Income & Expenses</h2><p>Manage family income, expenses and their sources.</p>",
+    finance: "<h2>Income & Expenses</h2><p>Manage family income, expenses and their sources.</p>",
 
-tasks:"<h2>Tasks & Responsibilities</h2><p>Assign and track family work.</p>",
+    tasks: "<h2>Tasks & Responsibilities</h2><p>Assign and track family work.</p>",
 
-meetings:"<h2>Family Meetings</h2><p>Connect and plan together from anywhere.</p>",
+    meetings: "<h2>Family Meetings</h2><p>Connect and plan together from anywhere.</p>",
 
-records:"<h2>Personal Records</h2><p>Private and shared family folders.</p>",
+    records: "<h2>Personal Records</h2><p>Private and shared family folders.</p>",
 
-goals:"<h2>Family Goals</h2><p>Build and track our future goals.</p>"
+    goals: "<h2>Family Goals</h2><p>Build and track our future goals.</p>"
 
-};
+  };
 
-document.getElementById("content").innerHTML=pages[section];
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
+  document.getElementById("content").innerHTML =
 
-const SUPABASE_URL = https://lyrerbghrtbvlsiadtzy.supabase.co/rest/v1/
+    pages[section] || "<h2>Page not found</h2>";
 
-const SUPABASE_KEY = sb_publishable_VcIuvRAsMgS4NN49SWyBJg_R78IRX-f
+}
+
+const SUPABASE_URL = "https://lyrerbghrtbvlsiadtzy.supabase.co";
+
+const SUPABASE_KEY = "तिम्रो Publishable Key यहाँ राख";
 
 const supabaseClient = window.supabase.createClient(
 
@@ -142,6 +146,7 @@ const supabaseClient = window.supabase.createClient(
 console.log("Family Vision connected!");
 
 </script>
+
 </body>
 
 </html>
