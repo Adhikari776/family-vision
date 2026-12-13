@@ -235,27 +235,58 @@ supabaseClient.auth.getSession().then(({ data }) => {
 console.log("Family Vision Authentication Ready!");
 // Family Members Section
 
-function showMembers() {
+
+async function showMembers() {
 
   document.getElementById("content").innerHTML = `
-
     <h2>👨‍👩‍👦 Family Members</h2>
 
     <input id="memberName" placeholder="Full Name">
-
     <input id="memberRole" placeholder="Family Role">
-
     <input id="memberPhone" placeholder="Phone Number">
 
     <button onclick="addMember()">Add Member</button>
 
-    <div id="memberList"></div>
+    <div id="memberList">Loading members...</div>
 
-    <button onclick="show('members')">Refresh</button>
-
+    <button onclick="showMembers()">Refresh</button>
   `;
 
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    document.getElementById("memberList").innerHTML =
+      "Please login first";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("family_members")
+    .select("*")
+    .eq("user_id", user.id);
+
+  if (error) {
+    document.getElementById("memberList").innerHTML =
+      error.message;
+    return;
+  }
+
+  const list = document.getElementById("memberList");
+
+  if (!data || data.length === 0) {
+    list.innerHTML = "No family members found";
+    return;
+  }
+
+  list.innerHTML = data.map(member => `
+    <div style="padding:12px; margin:10px 0; background:white; border-radius:8px;">
+      <strong>${member.full_name}</strong><br>
+      Role: ${member.role || "-"}<br>
+      Phone: ${member.phone || "-"}
+    </div>
+  `).join("");
 }
+
 // Save Income and Expense
 async function saveFinance() {
   const type = document.getElementById("financeType").value;
