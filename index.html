@@ -279,12 +279,21 @@ console.log("Family Vision Authentication Ready!");
   }
 
   list.innerHTML = data.map(member => `
-    <div style="padding:12px; margin:10px 0; background:white; border-radius:8px;">
-      <strong>${member.full_name}</strong><br>
-      Role: ${member.role || "-"}<br>
-      Phone: ${member.phone || "-"}
-    </div>
-  `).join("");
+  <div style="padding:12px; margin:10px 0; background:white; border-radius:8px;">
+    <strong>${member.full_name}</strong><br>
+    Role: ${member.role || "-"}<br>
+    Phone: ${member.phone || "-"}
+    <br><br>
+
+    <button onclick="editMember('${member.id}')">
+      Edit
+    </button>
+
+    <button onclick="deleteMember('${member.id}')">
+      Delete
+    </button>
+  </div>
+`).join("");
 }
 
 // Save Income and Expense
